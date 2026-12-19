@@ -6,22 +6,25 @@ services:
     name: polinela-hydro-backend
     runtime: node
     rootDir: backend
-    plan: starter            # selalu nyala (paket free tidur setelah 15 menit → MQTT terputus)
+    # free: tidur setelah 15 menit tanpa akses → dijaga bangun oleh .github/workflows/keep-alive.yml.
+    # Tanpa disk: data/state.json (riwayat, pengaturan) hilang saat restart/deploy.
+    # Untuk data permanen: ganti ke `plan: starter` dan aktifkan blok disk di bawah.
+    plan: free
     region: singapore
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
-    disk:
-      name: hydro-data
-      mountPath: /var/data
-      sizeGB: 1
+    # disk:                  # hanya untuk paket berbayar
+    #   name: hydro-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: "22"
       - key: HOST
         value: 0.0.0.0
       - key: STATE_FILE
-        value: /var/data/state.json
+        value: ./data/state.json   # ganti ke /var/data/state.json bila disk aktif
       - key: APP_OPERATOR_TOKEN
         sync: false
       - key: APP_VIEWER_TOKEN

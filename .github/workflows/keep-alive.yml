@@ -1,0 +1,18 @@
+# Menjaga backend Render paket gratis tetap bangun (tidur setelah 15 menit tanpa akses),
+# supaya koneksi MQTT, riwayat sensor dan alarm tetap jalan.
+# Alamat backend: repo Settings → Secrets and variables → Actions → Variables → BACKEND_URL.
+# Catatan: GitHub menonaktifkan jadwal bila repo public tidak ada aktivitas 60 hari.
+name: keep-alive
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping /api/health
+        env:
+          URL: ${{ vars.BACKEND_URL || 'https://polinela-hydro-backend.onrender.com' }}
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 90 "$URL/api/health"
