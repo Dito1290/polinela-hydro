@@ -1,0 +1,54 @@
+# Render Blueprint: backend Hydro Polinela (MQTT gateway + REST API + asisten Gemini).
+# Deploy: Render Dashboard → New → Blueprint → pilih repo ini.
+# Nilai rahasia (sync: false) diisi di dashboard Render, JANGAN ditulis di file ini.
+services:
+  - type: web
+    name: polinela-hydro-backend
+    runtime: node
+    rootDir: backend
+    plan: starter            # selalu nyala (paket free tidur setelah 15 menit → MQTT terputus)
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: hydro-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: STATE_FILE
+        value: /var/data/state.json
+      - key: APP_OPERATOR_TOKEN
+        sync: false
+      - key: APP_VIEWER_TOKEN
+        sync: false
+      - key: MQTT_HOST
+        value: sdp.polinela.ac.id
+      - key: MQTT_PORT
+        value: "1883"
+      - key: MQTT_TLS
+        value: "false"
+      - key: MQTT_USERNAME
+        sync: false
+      - key: MQTT_PASSWORD
+        sync: false
+      - key: MQTT_BASE_TOPIC
+        value: hydroponik/unit01
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-3.5-flash
+      - key: GEMINI_THINKING_LEVEL
+        value: LOW
+      - key: GEMINI_TRANSCRIBE_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_TRANSCRIBE_THINKING_LEVEL
+        value: MINIMAL
+      - key: HISTORY_DAYS
+        value: "7"
