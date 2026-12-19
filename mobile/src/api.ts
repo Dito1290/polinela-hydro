@@ -34,6 +34,8 @@ export async function apiRequest<T>(
       method: opts.method ?? 'GET',
       headers: {
         Accept: 'application/json',
+        // ngrok free tunnels otherwise answer browser-like clients with an HTML warning page.
+        'ngrok-skip-browser-warning': '1',
         ...(opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...(opts.auth === false ? {} : { Authorization: `Bearer ${conn.token}` }),
       },

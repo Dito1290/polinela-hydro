@@ -33,7 +33,7 @@ export async function streamChat(
     try {
       res = await fetch(`${normalizeBaseUrl(conn.baseUrl)}/api/assistant/chat/stream`, {
         method: 'POST',
-        headers: { Accept: 'application/x-ndjson', 'Content-Type': 'application/json', Authorization: `Bearer ${conn.token}` },
+        headers: { Accept: 'application/x-ndjson', 'ngrok-skip-browser-warning': '1', 'Content-Type': 'application/json', Authorization: `Bearer ${conn.token}` },
         body: JSON.stringify(body),
         signal: controller.signal,
       });

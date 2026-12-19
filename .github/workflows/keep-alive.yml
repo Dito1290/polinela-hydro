@@ -3,9 +3,11 @@
 # Alamat backend: repo Settings → Secrets and variables → Actions → Variables → BACKEND_URL.
 # Catatan: GitHub menonaktifkan jadwal bila repo public tidak ada aktivitas 60 hari.
 name: keep-alive
+# NONAKTIF: backend saat ini jalan di Mac + ngrok (lihat docs/DEPLOY.md).
+# Aktifkan kembali blok schedule bila backend dipindah ke Render paket free.
 on:
-  schedule:
-    - cron: "*/10 * * * *"
+  # schedule:
+  #   - cron: "*/10 * * * *"
   workflow_dispatch:
 jobs:
   ping:

@@ -7,12 +7,12 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://polinela-hydro-backend.onrender.com" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://jalapeno-sitting-proving.ngrok-free.dev" }
     },
     "production": {
       "autoIncrement": true,
       "android": { "buildType": "app-bundle" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://polinela-hydro-backend.onrender.com" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://jalapeno-sitting-proving.ngrok-free.dev" }
     }
   }
 }
